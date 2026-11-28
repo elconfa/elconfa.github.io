@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grazie · Zaino 72 ore</title>
+<!-- Pagina «Ringraziami» aperta dall'app (Impostazioni › Scrivimi). Le mance sono libere e non danno nulla in cambio
+     nell'app: per Google Play sono pagamenti tra persone, fuori dalla fatturazione Play. Non promettere mai vantaggi
+     (funzioni, medaglie, contenuti) a chi dona, altrimenti servirebbe la fatturazione di Google Play.
+     Per attivare le mance basta compilare TIP qui sotto: se è vuoto, la pagina mostra solo recensione e passaparola. -->
+<style>
+:root{--bg:#f6f4ef;--ink:#1b1b1b;--muted:#5d5a55;--accent:#c2410c;--ok:#15803d;--card:#fff;--line:#e4e0d8}
+@media (prefers-color-scheme: dark){:root{--bg:#121212;--ink:#f2f0eb;--muted:#a8a39b;--accent:#fb923c;--ok:#4ade80;--card:#1d1d1d;--line:#333}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+main{max-width:440px;width:100%;background:var(--card);border-radius:14px;padding:28px 24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.logo{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;margin-bottom:12px}
+h1{font-size:1.5rem;margin:0 0 8px}
+p{color:var(--muted);margin:0 0 18px}
+h2{font-size:1rem;margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+a.btn{display:block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+a.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.small{font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">72h</div>
+  <h1 id="h">Grazie!</h1>
+  <p id="p"></p>
+  <div id="tips"></div>
+  <h2 id="h2"></h2>
+  <a class="btn alt" id="review" href="https://play.google.com/store/apps/details?id=com.confa.zainoemergenze&showAllReviews=true"></a>
+  <a class="btn alt" id="share" href="#"></a>
+  <p class="small" id="note"></p>
+</main>
+<script>
+(function () {
+  // Modi per lasciare una mancia: [etichetta, link]. Vuoto = solo recensione e passaparola.
+  var TIP = [
+    // ["PayPal", "https://paypal.me/NOME"],
+  ];
+  var STORE = "https://play.google.com/store/apps/details?id=com.confa.zainoemergenze";
+  var T = {
+    it: { h: "Grazie!", p: "Zaino 72 ore è gratuita, senza pubblicità e non raccoglie dati. La sviluppo nel tempo libero.", pt: "Se ti è utile, puoi offrirmi un caffè: è libero e non sblocca nulla, l'app resta uguale per tutti.", tip: "Offrimi un caffè con", h2: "Altri modi per aiutare, gratis", rev: "Lascia una recensione su Google Play", share: "Consigliala a familiari e amici", msg: "Ti consiglio Zaino 72 ore, l'app gratuita per preparare zaino di emergenza, scorta di casa e piano familiare:", note: "Le recensioni aiutano altre famiglie a trovarla.", copied: "Link copiato" },
+    en: { h: "Thank you!", p: "Zaino 72 ore is free, has no ads and collects no data. I develop it in my spare time.", pt: "If you find it useful, you can buy me a coffee: it's optional and unlocks nothing, the app stays the same for everyone.", tip: "Buy me a coffee with", h2: "Other ways to help, for free", rev: "Leave a review on Google Play", share: "Recommend it to family and friends", msg: "I recommend Zaino 72 ore, the free app to prepare your emergency backpack, home supply and family plan:", note: "Reviews help other families find it.", copied: "Link copied" },
+    fr: { h: "Merci !", p: "Zaino 72 ore est gratuite, sans publicité et ne collecte aucune donnée. Je la développe pendant mon temps libre.", pt: "Si elle vous est utile, vous pouvez m'offrir un café : c'est libre et ne débloque rien, l'appli reste la même pour tous.", tip: "M'offrir un café avec", h2: "D'autres façons d'aider, gratuitement", rev: "Laisser un avis sur Google Play", share: "La recommander à la famille et aux amis", msg: "Je te conseille Zaino 72 ore, l'appli gratuite pour préparer ton sac d'urgence, tes réserves à la maison et ton plan familial :", note: "Les avis aident d'autres familles à la trouver.", copied: "Lien copié" },
+    de: { h: "Danke!", p: "Zaino 72 ore ist kostenlos, ohne Werbung und sammelt keine Daten. Ich entwickle sie in meiner Freizeit.", pt: "Wenn sie dir nützt, kannst du mir einen Kaffee spendieren: freiwillig, schaltet nichts frei, die App bleibt für alle gleich.", tip: "Spendier mir einen Kaffee mit", h2: "Weitere Möglichkeiten zu helfen, kostenlos", rev: "Bewertung bei Google Play schreiben", share: "Familie und Freunden empfehlen", msg: "Ich empfehle dir Zaino 72 ore, die kostenlose App, um Notfallrucksack, Vorrat zu Hause und Familienplan vorzubereiten:", note: "Bewertungen helfen anderen Familien, sie zu finden.", copied: "Link kopiert" },
+    es: { h: "¡Gracias!", p: "Zaino 72 ore es gratuita, sin publicidad y no recoge datos. La desarrollo en mi tiempo libre.", pt: "Si te resulta útil, puedes invitarme a un café: es libre y no desbloquea nada, la app sigue igual para todos.", tip: "Invítame a un café con", h2: "Otras formas de ayudar, gratis", rev: "Deja una reseña en Google Play", share: "Recomiéndala a familiares y amigos", msg: "Te recomiendo Zaino 72 ore, la app gratuita para preparar la mochila de emergencia, la reserva de casa y el plan familiar:", note: "Las reseñas ayudan a otras familias a encontrarla.", copied: "Enlace copiado" }
+  };
+  var l = (navigator.language || "it").slice(0, 2).toLowerCase(), s = T[l] || T.it;
+  document.documentElement.lang = T[l] ? l : "it";
+  function set(id, x) { document.getElementById(id).textContent = x; }
+  set("h", s.h); set("p", s.p + (TIP.length ? " " + s.pt : "")); set("h2", TIP.length ? s.h2 : s.h2.replace(/,.*$/, ""));
+  set("review", s.rev); set("share", s.share); set("note", s.note);
+  var box = document.getElementById("tips");
+  TIP.forEach(function (x) { var a = document.createElement("a"); a.className = "btn"; a.href = x[1]; a.rel = "noopener"; a.textContent = s.tip + " " + x[0]; box.appendChild(a); });
+  if (!TIP.length) document.getElementById("h2").style.display = "none";
+  document.getElementById("share").addEventListener("click", function (e) {
+    e.preventDefault();
+    var text = s.msg + " " + STORE;
+    if (navigator.share) navigator.share({ text: text }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { set("share", s.copied); });
+  });
+})();
+</script>
+</body>
+</html>
