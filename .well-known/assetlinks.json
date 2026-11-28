@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.confa.zainoemergenze",
+      "sha256_cert_fingerprints": [
+        "48:C5:06:45:80:88:EF:ED:FB:D1:DB:65:C3:19:B7:DC:9E:E4:73:56:D5:A6:3D:D2:B0:5B:4C:77:7F:01:F3:65",
+        "6C:C3:E1:AF:9A:C3:76:02:B7:42:28:B3:51:EE:54:3A:57:3E:45:42:2C:F9:AE:DE:23:74:CF:E9:EC:07:40:59"
+      ]
+    }
+  }
+]
