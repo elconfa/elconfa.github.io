@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zaino 72 ore</title>
+<!-- Link dei promemoria nel calendario creati dall'app. Su Android, con assetlinks.json pubblicato, il link apre
+     direttamente l'app; altrimenti arriva qui e il pulsante la apre (intent con ritorno al Play Store). -->
+<style>
+:root{--bg:#f6f4ef;--ink:#1b1b1b;--muted:#5d5a55;--accent:#c2410c;--card:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#121212;--ink:#f2f0eb;--muted:#a8a39b;--accent:#fb923c;--card:#1d1d1d}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+main{max-width:420px;width:100%;background:var(--card);border-radius:14px;padding:28px 24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.logo{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;margin-bottom:12px}
+h1{font-size:1.5rem;margin:0 0 8px}
+p{color:var(--muted);margin:0 0 20px}
+a.btn{display:block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+a.alt{color:var(--accent);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">72h</div>
+  <h1 id="h">Zaino 72 ore</h1>
+  <p id="p">Tocca il pulsante per aprire l'app.</p>
+  <a class="btn" id="open" href="https://play.google.com/store/apps/details?id=com.confa.zainoemergenze">Apri Zaino 72 ore</a>
+  <a class="alt" id="store" href="https://play.google.com/store/apps/details?id=com.confa.zainoemergenze">Non hai l'app? Scaricala da Google Play</a>
+</main>
+<script>
+(function () {
+  var PKG = "com.confa.zainoemergenze", STORE = "https://play.google.com/store/apps/details?id=" + PKG;
+  var T = {
+    it: ["Tocca il pulsante per aprire l'app.", "Apri Zaino 72 ore", "Non hai l'app? Scaricala da Google Play"],
+    en: ["Tap the button to open the app.", "Open Zaino 72 ore", "Don't have the app? Get it on Google Play"],
+    fr: ["Appuyez sur le bouton pour ouvrir l'appli.", "Ouvrir Zaino 72 ore", "Pas encore l'appli ? Téléchargez-la sur Google Play"],
+    de: ["Tippe auf die Schaltfläche, um die App zu öffnen.", "Zaino 72 ore öffnen", "Du hast die App noch nicht? Hol sie dir bei Google Play"],
+    es: ["Pulsa el botón para abrir la app.", "Abrir Zaino 72 ore", "¿No tienes la app? Descárgala en Google Play"]
+  };
+  var l = (navigator.language || "it").slice(0, 2).toLowerCase(), s = T[l] || T.it;
+  document.documentElement.lang = T[l] ? l : "it";
+  document.getElementById("p").textContent = s[0];
+  document.getElementById("open").textContent = s[1];
+  document.getElementById("store").textContent = s[2];
+  if (/android/i.test(navigator.userAgent)) {
+    // Apre l'app se c'è, altrimenti il Play Store.
+    document.getElementById("open").href = "intent://apri#Intent;scheme=zaino72;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(STORE) + ";end";
+  }
+})();
+</script>
+</body>
+</html>
